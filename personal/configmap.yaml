@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-map
+data:
+  env: "port"
+  db-URL: "127.0.0.0"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    ports:
+    - containerPort: 8080
+    env:
+    - name: ENVIRONMENT
+      valueFrom:
+        configMapKeyRef:
+          name: config-map
+          key: env
+    - name: DB_URL
+      valueFrom:
+        configMapKeyRef:
+          name: config-map
+          key: db-URL

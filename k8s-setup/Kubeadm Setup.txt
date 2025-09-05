@@ -1,0 +1,10 @@
+STEP1:  Create a master
+1) Create an ec2 with t2.medium type and run the below command 
+2) curl -s https://raw.githubusercontent.com/jaintpharsha/install/main/k8s/cluster_setup_using_kubeadm_new.sh | bash -s master 
+3) if the above command executes successfully then we get kubeadm join command with the token save this command in a separate file, and run this join command in worker nodes to add to this master. 
+
+STEP2: Add worker nodes
+1) Create 2 ec2 with t2.micro type and run the below command 
+2) curl -s https://raw.githubusercontent.com/jaintpharsha/install/main/k8s/cluster_setup_using_kubeadm_new.sh | bash -s worker 
+3) Run the kubeadm join command which we got from a master node in worker nodes to add to that master. 
+(If the join command is lost run this in the master node: kubeadm token create --print-join-command)
