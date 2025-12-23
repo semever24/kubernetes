@@ -1,0 +1,6 @@
+prometheus:
+  prometheusSpec:
+    probeSelector:
+      matchLabels:
+        release: monitoring
+    probeNamespaceSelector: {}

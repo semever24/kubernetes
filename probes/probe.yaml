@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: bank-app-probe
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  interval: 30s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter:9115
+  targets:
+    staticConfig:
+      static:
+        - http://a2c49cad0a5c143ec81495a3ad9a1496-909242128.ap-south-1.elb.amazonaws.com/actuator/health  #application LB url
